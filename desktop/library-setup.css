@@ -1,0 +1,44 @@
+#library-setup h3{font-size:13px;margin:17px 0 7px;color:#d0ddef;font-weight:600}
+#library-setup .library-note{margin:10px 0;color:#aebcd0;font-size:12px}
+.library-actions{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.library-actions button,#choose-library{font-size:12px;padding:8px 10px}
+.library-row{border:1px solid #344258;background:#141e2c;border-radius:8px;padding:10px 12px;margin:6px 0;overflow-wrap:anywhere}
+.library-row strong{font-size:13px}.library-row p{font-size:12px;margin:3px 0}
+.library-state{font-size:11px;margin-left:8px;color:#aebcd0}.library-state.ready{color:#7bddb5}.library-state.refused{color:#f0cb86}
+#library-status{margin:8px 0;font-size:12px;overflow-wrap:anywhere;white-space:pre-wrap}
+.library-row select{max-width:100%;width:100%;font:12px "Segoe UI",sans-serif;background:#25354b;color:#edf3ff;border:1px solid #536781;border-radius:6px;padding:7px;margin-top:5px}
+.library-row select:focus-visible{outline:2px solid #9dc4ff;outline-offset:2px}
+
+.library-home{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 20px}
+.library-home h2{font-size:15px;margin:0 0 4px}.library-home p{font-size:12px;overflow-wrap:anywhere}.library-home button{flex-shrink:0}
+.library-done{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px -20px -20px;padding:12px 20px;background:#1b2637;border-top:1px solid #344258;border-radius:0 0 14px 14px}
+.library-done button{background:#315d9e;min-width:92px}.library-done p{font-size:12px}
+
+/* Matched dark, outlined maintenance controls. Neutral controls unchanged. */
+.library-maintenance-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 0 0}
+.library-actions .library-maintenance-button{min-height:34px;border-width:1px;border-style:solid;border-radius:8px;color:#f0f4fa;padding:7px 8px;font-size:12px;white-space:normal}
+.library-actions .library-change{background:#423a23;border-color:#a48d48}
+.library-actions .library-remove{background:#48292e;border-color:#ad5656}
+.library-actions .library-restore{background:#234333;border-color:#4e9b69}
+.library-actions .library-update{background:#253b59;border-color:#527db8}
+#library-backup-dialog{width:min(580px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;background:#1b2637;color:#f0f4fa;border:1px solid #536781;border-radius:12px;padding:20px;box-shadow:0 16px 48px #0008}
+#library-backup-dialog::backdrop{background:#080c14b3}
+#library-backup-folder{overflow-wrap:anywhere;margin-bottom:12px}
+#library-backup-content p{margin:8px 0}
+#library-backup-content select{width:100%;max-width:100%;font:12px "Segoe UI",sans-serif;background:#25354b;color:#edf3ff;border:1px solid #536781;border-radius:6px;padding:9px}
+#library-backup-content select:focus-visible{outline:2px solid #9dc4ff;outline-offset:2px}
+
+/* Operation reports stay separate from compact library cards. */
+#library-operation-dialog{width:min(580px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;background:#1b2637;color:#f0f4fa;border:1px solid #536781;border-radius:12px;padding:20px;box-shadow:0 16px 48px #0008;overflow-wrap:anywhere}
+#library-operation-dialog::backdrop{background:#080c14b3}
+#library-operation-target{margin-bottom:12px}
+#library-operation-dialog .operation-state{font-size:14px;font-weight:600;color:#d0ddef;margin:10px 0 6px}
+#library-operation-dialog .operation-state.complete{color:#7bddb5}
+#library-operation-dialog .operation-state.warning{color:#f0cb86}
+#library-operation-progress{display:block;width:100%;height:12px;accent-color:#527db8;margin:12px 0 6px}
+#library-operation-counts{font-size:12px;font-variant-numeric:tabular-nums;margin:6px 0}
+#library-operation-detail{font-size:12px;margin:8px 0}
+#library-operation-result{margin:12px 0}
+#library-operation-result strong{display:block;font-size:12px;color:#d0ddef;margin-top:10px}
+#library-operation-result p{font-size:12px;white-space:pre-wrap}
+#library-operation-close{min-width:90px}

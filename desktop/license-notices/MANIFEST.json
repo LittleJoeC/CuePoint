@@ -1,0 +1,321 @@
+{
+  "format": 1,
+  "files": {
+    "README.txt": {
+      "bytes": 5174,
+      "sha256": "dfbd06895176b114767e15a090d729887debdee118c41a7fc3672fa8ffc7087f"
+    },
+    "SOURCE-EVIDENCE.json": {
+      "bytes": 3330,
+      "sha256": "a202681acd773fbad0bca544c0ea021995d6ac1dc51983c1b253300d66b86ce5"
+    },
+    "SQLite-embedded-comment-extract.txt": {
+      "bytes": 231484,
+      "sha256": "9e2600792a37831955c899b84c40f72504f8c6f1b73e03d49d047f78ff399264"
+    },
+    "original-notices/Chromium-FFmpeg/COPYING.GPLv2": {
+      "bytes": 18431,
+      "sha256": "189b1af95d661151e054cea10c91b3d754e4de4d3fecfb074c1fb29476f7167b"
+    },
+    "original-notices/Chromium-FFmpeg/COPYING.GPLv3": {
+      "bytes": 35821,
+      "sha256": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b"
+    },
+    "original-notices/Chromium-FFmpeg/COPYING.LGPLv2.1": {
+      "bytes": 27019,
+      "sha256": "37828f96b745455c387a19946bc005b5e0b7c4cef782bbd67e9de5130d7d0bdc"
+    },
+    "original-notices/Chromium-FFmpeg/COPYING.LGPLv3": {
+      "bytes": 7816,
+      "sha256": "ea7d049c7705dc13afc202dd18e1827f3484f8212fd3fa7b82fc4a0c363432c9"
+    },
+    "original-notices/Chromium-FFmpeg/LICENSE.md": {
+      "bytes": 4473,
+      "sha256": "36f6e2cb63f6a40a72b5c1b6169fb03f338d7eccd336fb3ccd4dcc0b49116dd1"
+    },
+    "original-notices/Chromium-FFmpeg/doc/authors.texi": {
+      "bytes": 414,
+      "sha256": "665d5c489e58946a7cc1590bf116d9cd9821101466a168dd1f8d28426521be49"
+    },
+    "original-notices/Chromium-FFmpeg/tests/checkasm/ext/LICENSE": {
+      "bytes": 1429,
+      "sha256": "e9ce12bbb8c603d5a70c6f8de7b785907de9cfbbec48dd61a6157c1eb7d3db0a"
+    },
+    "original-notices/Electron-45.5.0/LICENSE": {
+      "bytes": 1096,
+      "sha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d"
+    },
+    "original-notices/Electron-45.5.0/chromium_src/LICENSE.chromium": {
+      "bytes": 1558,
+      "sha256": "9873d81def9cebb9598b4a2d0a1ad062b17781c35c25cc04b75a0f62fc8667fd"
+    },
+    "original-notices/FFmpeg-20261101/COPYING.GPLv2": {
+      "bytes": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    "original-notices/FFmpeg-20261101/COPYING.GPLv3": {
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    "original-notices/FFmpeg-20261101/COPYING.LGPLv2.1": {
+      "bytes": 26517,
+      "sha256": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30"
+    },
+    "original-notices/FFmpeg-20261101/COPYING.LGPLv3": {
+      "bytes": 7651,
+      "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+    },
+    "original-notices/FFmpeg-20261101/LICENSE.md": {
+      "bytes": 4352,
+      "sha256": "e6dc72d5665a1ebd6dcc841de59278dad4ca77ecc47b03f1064a55c3e9ea8bb8"
+    },
+    "original-notices/FFmpeg-20261101/doc/authors.texi": {
+      "bytes": 403,
+      "sha256": "fb5fac6dd8f7474033e933814491a8297d8723c52be4dcbcc82eef9c4f008dd2"
+    },
+    "original-notices/FFmpeg-20261101/tests/checkasm/ext/LICENSE": {
+      "bytes": 1402,
+      "sha256": "a2dc8194271e5989c0622531c645a7b41af5da92eeb2531e4f2a3ec31023bc52"
+    },
+    "original-notices/FFmpeg-Audio-Builds/LICENSE": {
+      "bytes": 1064,
+      "sha256": "c1b3cc7eec42bd9c4f6247169bb887b4a9bc904abfd2a7f7f9231ed357844993"
+    },
+    "original-notices/GCC-15.2.0/COPYING": {
+      "bytes": 18002,
+      "sha256": "231f7edcc7352d7734a96eef0b8030f77982678c516876fcb81e25b32d68564c"
+    },
+    "original-notices/GCC-15.2.0/COPYING.LIB": {
+      "bytes": 26527,
+      "sha256": "a9bdde5616ecdd1e980b44f360600ee8783b1f99b8cc83a2beb163a0a390e861"
+    },
+    "original-notices/GCC-15.2.0/COPYING.RUNTIME": {
+      "bytes": 3324,
+      "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+    },
+    "original-notices/GCC-15.2.0/COPYING3": {
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    "original-notices/GCC-15.2.0/COPYING3.LIB": {
+      "bytes": 7639,
+      "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+    },
+    "original-notices/GCC-15.2.0/libstdc++-v3/doc/html/manual/license.html": {
+      "bytes": 8434,
+      "sha256": "6ef2606fad7fce5ba388fef9d8d137178d0135f3d2c538b664229b58eae5ce06"
+    },
+    "original-notices/GCC-15.2.0/libstdc++-v3/doc/xml/authors.xml": {
+      "bytes": 3512,
+      "sha256": "5300074c44853ce8f728eef46916a8d428edf8147a48f4903a97e43f69d6c2d3"
+    },
+    "original-notices/GCC-15.2.0/libstdc++-v3/include/pstl/LICENSE.txt": {
+      "bytes": 16700,
+      "sha256": "0ca8cbe9219a841f9bc8fbb1f8ecdf5e39b1b0e23ee10fb6b0c090d8987dd1eb"
+    },
+    "original-notices/GMP/AUTHORS": {
+      "bytes": 4098,
+      "sha256": "da5870e2f0482c5dc15b4cfed8bbfb51ce1279c8f8fc52bdb8c13c7cee949c32"
+    },
+    "original-notices/GMP/COPYING.LESSERv3": {
+      "bytes": 7639,
+      "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+    },
+    "original-notices/GMP/COPYINGv2": {
+      "bytes": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    "original-notices/GMP/COPYINGv3": {
+      "bytes": 35150,
+      "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+    },
+    "original-notices/Gnulib/COPYING": {
+      "bytes": 570,
+      "sha256": "438610ba3d10f492dff9e17f7d53a5316e3f4b4adc5f79a33ac7110d5a5ee210"
+    },
+    "original-notices/Inno-Setup/license.txt": {
+      "bytes": 1521,
+      "sha256": "2e5346868c2a18434489824e11d65c3031620f792fefc415d05f19cd441abf5c"
+    },
+    "original-notices/LAME-r6761/COPYING": {
+      "bytes": 25281,
+      "sha256": "e64f9c5a18f56828c10a575df13ade641aa3af4512a7afe6c411256943b57aaf"
+    },
+    "original-notices/LAME-r6761/LICENSE": {
+      "bytes": 503,
+      "sha256": "5c1f8d44f1eacbea3e1c31ff6ee11a4e1690ccbed4ee4af16de3b6eb61dc69a8"
+    },
+    "original-notices/LAME-r6761/debian/copyright": {
+      "bytes": 2317,
+      "sha256": "eb2efb4511f3c5d5e4747b6f3a0da1dd5649975082284e12889b6892ededd53d"
+    },
+    "original-notices/LAME-r6761/mpglib/AUTHORS": {
+      "bytes": 604,
+      "sha256": "d8ecf9556aafa8c653796d6be3dc43deea374257680e21c30109a5c3c4484263"
+    },
+    "original-notices/MinGW-w64/AUTHORS": {
+      "bytes": 2471,
+      "sha256": "53795250c26a455cbb3cf537b4a523e465edb8d76f1321a80b4c59aef3c3ee67"
+    },
+    "original-notices/MinGW-w64/COPYING": {
+      "bytes": 2369,
+      "sha256": "3e2869a3c22fc597214f310515f5ebd0bbf69509b3374f8477b6a428952ce91d"
+    },
+    "original-notices/MinGW-w64/COPYING.MinGW-w64/COPYING.MinGW-w64.txt": {
+      "bytes": 6040,
+      "sha256": "8b5b2c7c74842122f7a2479653dc612aa8e1c313bfec63808f90517ae13af40a"
+    },
+    "original-notices/MinGW-w64/COPYING.MinGW-w64-runtime/COPYING.MinGW-w64-runtime.txt": {
+      "bytes": 12420,
+      "sha256": "6f8707c004133080b2e11da8caefd1d71531b7423ae9c9e3d6043801d24bf5b2"
+    },
+    "original-notices/MinGW-w64/mingw-w64-crt/profile/COPYING": {
+      "bytes": 18347,
+      "sha256": "b15f41248f0957edfd2d91202ee810a6ef2d92c0256d330585d806677306a706"
+    },
+    "original-notices/MinGW-w64/mingw-w64-libraries/libmangle/COPYING": {
+      "bytes": 1130,
+      "sha256": "58af088b868156083914c169bacbbc65ef95dbdf394ae23b8513b5deeb9832ea"
+    },
+    "original-notices/MinGW-w64/mingw-w64-libraries/pseh/COPYING": {
+      "bytes": 1081,
+      "sha256": "3415fd4a0d2837371fdc823e7abe91773bac26e5e24d5f77dfabfc864c2e81b3"
+    },
+    "original-notices/MinGW-w64/mingw-w64-libraries/winpthreads/COPYING": {
+      "bytes": 2940,
+      "sha256": "1c8d23063c3772b9435831410b31b51fef3d9cf2138a442dc367ef5d72239f67"
+    },
+    "original-notices/MinGW-w64/mingw-w64-libraries/winstorecompat/COPYING": {
+      "bytes": 1120,
+      "sha256": "403682c0ffd178a318298a614611e6c3690404a4f311b42a9a7b0b1027c6edd3"
+    },
+    "original-notices/MinGW-w64/mingw-w64-tools/gendef/COPYING": {
+      "bytes": 35821,
+      "sha256": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b"
+    },
+    "original-notices/MinGW-w64/mingw-w64-tools/genidl/COPYING": {
+      "bytes": 35821,
+      "sha256": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b"
+    },
+    "original-notices/MinGW-w64/mingw-w64-tools/genpeimg/COPYING": {
+      "bytes": 35821,
+      "sha256": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b"
+    },
+    "original-notices/Node-24.22.3-LICENSE/Node-24.22.3-LICENSE.txt": {
+      "bytes": 157609,
+      "sha256": "5888dbb9a1d2b18f2c3e6c5f6af1b39de658372b402a0577b002777f14c62ace"
+    },
+    "original-notices/Node-26.13.1-LICENSE/Node-26.13.1-LICENSE.txt": {
+      "bytes": 156386,
+      "sha256": "8e603aa87c70d36e497004f0dec63111511cb61b7d65ace12e10ea791599286c"
+    },
+    "original-notices/Ogg/AUTHORS": {
+      "bytes": 198,
+      "sha256": "6fcb33d0cdd60b5054e7df820916388b590427514288c2bab01c626bb8ae9506"
+    },
+    "original-notices/Ogg/COPYING": {
+      "bytes": 1466,
+      "sha256": "d2ab5758336489da61c12cc5bb757da5339c4ae9001f9bb0562b4370249af814"
+    },
+    "original-notices/Opus/AUTHORS": {
+      "bytes": 239,
+      "sha256": "f9fd849e652219ce98e008303370b352d37663d0ffb27b8dc514ad93c9c7438b"
+    },
+    "original-notices/Opus/COPYING": {
+      "bytes": 1945,
+      "sha256": "01e1167d54a096d123cf6dfbbeb19587278845c6481d2d66d545669846079551"
+    },
+    "original-notices/Opus/LICENSE_PLEASE_READ.txt": {
+      "bytes": 703,
+      "sha256": "7efb4989e0cd1b256229bdf2f09300c5d14e35db0e7476bfb87fac243498273d"
+    },
+    "original-notices/SQLite-binding-12.11.1/LICENSE": {
+      "bytes": 1123,
+      "sha256": "20a3fe2207b571d048cf004f2f29dde7b7b2c9def83e8464109da4c292c10f50"
+    },
+    "original-notices/SQLite3MultipleCiphers-2.3.5/LICENSE": {
+      "bytes": 1074,
+      "sha256": "39205ec18e0f25f56c62d3bda9768e7509b63a74ba58beb7442903dfc81c247a"
+    },
+    "original-notices/SQLite3MultipleCiphers-2.3.5/LICENSE.spdx": {
+      "bytes": 205,
+      "sha256": "ad57de27c76254688bd784507a3fd5290edee9ec70a1c68925f72290b4c9b1b7"
+    },
+    "original-notices/SQLite3MultipleCiphers-2.3.5/autoconf/autosetup/LICENSE": {
+      "bytes": 1737,
+      "sha256": "679b9208e67df09977456d1d2ae4d885b9badf02c47b45a28cf95ee27c14cb18"
+    },
+    "original-notices/SoXR/AUTHORS": {
+      "bytes": 40,
+      "sha256": "5ae272718708bfe3f5bc531c6fbea42947f37ac56588d269cf3b0a347e326871"
+    },
+    "original-notices/SoXR/COPYING.LGPL": {
+      "bytes": 26934,
+      "sha256": "317dfba8116739654c8c2d8acbc9c7edfcf34e3932e7a4b15307435228f98c3a"
+    },
+    "original-notices/SoXR/LICENCE": {
+      "bytes": 1047,
+      "sha256": "73b946c198ad27fc2ae7bea2de6ec6d1b6c0733340d1759a450150271347e5af"
+    },
+    "original-notices/SoXR/NOTICE-pffft-avx.h.txt": {
+      "bytes": 162,
+      "sha256": "9bc2e12ff0cdbcaf3694190f8cf1c822054745c0b77dc8bd5a5938deb108e752"
+    },
+    "original-notices/SoXR/NOTICE-pffft.c.txt": {
+      "bytes": 2430,
+      "sha256": "b4959a612f3da787ba2d6923d40042caf83e0af1cf20bc10af3551f79c26a3dd"
+    },
+    "original-notices/SoXR/NOTICE-pffft.h.txt": {
+      "bytes": 2208,
+      "sha256": "9610c8f6f8cb73975dd9df0b5c4e3fc9b07ec5442f93713575ed2368bb2a952a"
+    },
+    "original-notices/SoXR/lsr-tests/COPYING": {
+      "bytes": 18332,
+      "sha256": "da0eca0fb517ac939d167924c9d4b3f8750a6b7191932ef2cb145acfa624ac7e"
+    },
+    "original-notices/Vorbis/AUTHORS": {
+      "bytes": 65,
+      "sha256": "f5cab9f16035f770f50299f85cf2938c06dc3a9a30425961067788102ec896d3"
+    },
+    "original-notices/Vorbis/COPYING": {
+      "bytes": 1470,
+      "sha256": "ec1815db59fcd302846df949d7424876cb2e2dc5ed1606c5fb0b36787b1cf43a"
+    },
+    "original-notices/Vorbis/debian/copyright": {
+      "bytes": 1695,
+      "sha256": "1f6c6b6397d86d20968d7856d6945591b89e4cb64e5fc1ec8b992811f6a65ed8"
+    },
+    "original-notices/libiconv/AUTHORS": {
+      "bytes": 32,
+      "sha256": "3bda4530dd5c07867963d4240c10280aeb69cc3a38eb68477267a5abc6a48a74"
+    },
+    "original-notices/libiconv/COPYING": {
+      "bytes": 35821,
+      "sha256": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b"
+    },
+    "original-notices/libiconv/COPYING.LIB": {
+      "bytes": 26920,
+      "sha256": "b14c366c41cc9f62dc20ec1a0885f278cf9681076d98027012a910fca5e89639"
+    },
+    "original-notices/libiconv/libcharset/AUTHORS": {
+      "bytes": 32,
+      "sha256": "3bda4530dd5c07867963d4240c10280aeb69cc3a38eb68477267a5abc6a48a74"
+    },
+    "original-notices/libiconv/libcharset/COPYING.LIB": {
+      "bytes": 26920,
+      "sha256": "b14c366c41cc9f62dc20ec1a0885f278cf9681076d98027012a910fca5e89639"
+    },
+    "original-notices/zlib/LICENSE": {
+      "bytes": 1002,
+      "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
+    },
+    "original-notices/zlib/contrib/dotzlib/LICENSE_1_0.txt": {
+      "bytes": 1359,
+      "sha256": "36266a8fd073568394cb81cdb2b124f7fdae2c64c1a7ed09db34b4d22efa2951"
+    },
+    "original-notices/zlib/contrib/minizip/LICENSE.Info-Zip": {
+      "bytes": 3509,
+      "sha256": "fc686023047ce5ce3a18a9b8a777156f0e475929d3de06bac279f3c025d2b2ca"
+    }
+  }
+}

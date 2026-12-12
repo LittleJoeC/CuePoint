@@ -1,0 +1,24 @@
+/* Local first-run guide; no remote assets or changes to ordinary controls. */
+#guide-header{position:relative;padding-right:130px}
+#open-guide{position:absolute;right:0;top:5px;font-size:12px;padding:8px 10px}
+#guide-notice{color:#f0cb86;margin:8px 0;font-size:12px}
+#guide-shade{position:fixed;inset:0;background:rgba(5,10,19,.74);z-index:20}
+.guide-highlight{position:relative;z-index:21;border-radius:14px;outline:2px solid #93c7ff;outline-offset:4px;box-shadow:0 0 18px #438cf480;background:#111722}
+.card.guide-highlight{background:#1b2637}
+#guide-recordings.guide-highlight{padding:10px 12px;margin:13px 0}
+#guide-recordings.guide-highlight footer{margin-top:0;border-top:0;padding-top:0}
+#guide-modes.guide-highlight{padding:1px 8px}
+.guide-action:not(:disabled){outline:2px solid #b2d7ff;outline-offset:2px;box-shadow:0 0 12px #438cf4;background:#315d9e}
+#guide-card{position:relative;z-index:22;width:min(100%,540px);margin:18px 0 22px auto;padding:16px 18px;background:linear-gradient(135deg,#1d3555,#18253b 75%);border:1px solid #8ab8ff;border-radius:15px;box-shadow:0 10px 30px #0007;scroll-margin-top:14px;--guide-arrow:75%}
+#guide-card::after{content:"";position:absolute;width:13px;height:13px;left:var(--guide-arrow);bottom:-8px;background:#18253b;border-right:1px solid #8ab8ff;border-bottom:1px solid #8ab8ff;transform:translateX(-50%) rotate(45deg)}
+#guide-step{display:inline-block;color:#bfdbff;background:#29476e;border-radius:20px;padding:4px 10px;font-size:12px;margin-bottom:9px}
+.guide-copy{display:flex;align-items:flex-start;gap:13px}
+#guide-icon{display:grid;place-items:center;flex:none;width:43px;height:43px;background:#27466e;color:#9ac7ff;border:1px solid #456a99;border-radius:10px;font-size:24px}
+#guide-title{font-size:17px;line-height:1.3;color:#fff;margin:0 0 6px}
+#guide-title:focus-visible{outline:2px solid #9dc4ff;outline-offset:3px}
+#guide-detail{color:#d0def1}
+#guide-error{color:#f0cb86;margin-top:8px}
+.guide-buttons{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:13px}
+#guide-skip{background:transparent;border-color:transparent;color:#c6d5e9}
+#guide-later,#guide-finish{background:#315d9e;border-color:#8ab8ff}
+@media(max-width:650px){#guide-card{width:100%;padding:13px 14px}.guide-copy{gap:10px}#guide-icon{width:35px;height:35px}#guide-recordings footer{flex-wrap:wrap}.guide-buttons{justify-content:flex-start}}

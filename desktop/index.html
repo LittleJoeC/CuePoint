@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'"><title>CuePoint</title><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="library-setup.css"><link rel="stylesheet" href="onboarding.css"></head>
+<body><main><header id="guide-header"><h1>CuePoint</h1><p>Record live DJ sessions. Revisit every detail offline.</p><button id="open-guide" type="button">Setup guide</button><p id="guide-notice" role="status" hidden></p></header>
+<section class="card" id="library-setup" aria-labelledby="library-title" hidden>
+<div class="heading"><div class="symbol" aria-hidden="true">▤</div><div><h2 id="library-title" tabindex="-1">Library setup</h2><p>Choose local database folders and associate them with discovered media.</p></div></div>
+<p class="library-note">Libraries are independent. A local backup is optional for each remote library. Maintenance changes only the selected local backup after explicit confirmation. Close Engine DJ and other external writers before confirming.</p>
+<div class="library-actions"><button id="discover-libraries">Discover remote libraries</button><button id="retry-discovery" hidden>Reconnect and retry</button><button id="refresh-local-libraries">Refresh local folders</button></div>
+<p id="library-status" role="status" aria-live="polite">Loading saved library configuration…</p>
+<h3>Remote libraries</h3><div id="remote-libraries"></div>
+<h3>Local database folders</h3><div id="local-libraries"></div><button id="choose-library">Choose database folder…</button>
+<dialog id="library-backup-dialog" aria-labelledby="library-backup-title" aria-describedby="library-backup-folder">
+<h2 id="library-backup-title">Restore database</h2>
+<p id="library-backup-folder"></p>
+<div id="library-backup-content"></div>
+</dialog>
+<dialog id="library-operation-dialog" aria-labelledby="library-operation-title" aria-describedby="library-operation-target">
+<h2 id="library-operation-title">Library operation</h2>
+<p id="library-operation-target"></p>
+<p id="library-operation-state" class="operation-state" role="status" aria-live="polite"></p>
+<progress id="library-operation-progress" aria-label="External artwork retrieval progress"></progress>
+<p id="library-operation-counts"></p>
+<p id="library-operation-detail"></p>
+<div id="library-operation-result"></div>
+<div class="library-actions"><button id="library-operation-close" type="button" disabled>Close</button></div>
+</dialog>
+<h3>Saved associations</h3><div id="saved-associations"></div>
+<p class="library-note">Library maintenance does not grant new playback timing authority. Existing recovery backups are retained.</p>
+<div class="library-done"><p>Local backups are optional. You can continue with unassociated libraries.</p><button id="library-done" type="button">Done</button></div>
+</section>
+<div id="launcher-page">
+<section class="card library-home" id="guide-equipment" aria-label="DJ equipment"><div><h2>DJ equipment</h2><p id="device-summary" role="status" aria-live="polite">Controller not yet checked.</p></div><button id="choose-device" type="button">Choose controller…</button></section>
+<section class="card library-home" id="guide-libraries" aria-label="Library status"><div><h2>Libraries</h2><p id="library-summary" role="status" aria-live="polite">Checking library configuration…</p></div><button id="open-library-setup" type="button">Library setup…</button></section>
+<div id="guide-modes"><section class="card live"><div class="heading"><div class="symbol" aria-hidden="true">◉</div><div><h2>Recording Studio</h2><p>Connect to your DJ equipment, monitor decks and record sessions.</p></div></div><div class="lan"><div><label for="lan">Enable LAN access</label><p id="lan-description">Local computer only · LAN off</p></div><label class="switch"><input id="lan" type="checkbox" aria-describedby="lan-description"><span></span></label></div><p class="warning" id="lan-warning" hidden>LAN access permits other devices on your private subnet to view and control telemetry recording. Enable only on a trusted network.</p><button id="launch-live" class="launch" disabled>Launch Recording Studio</button></section>
+<section class="card offline"><div class="heading"><div class="symbol" aria-hidden="true">≋</div><div><h2>Offline Replay</h2><p>Replay recordings, inspect telemetry and synchronize audio.</p></div></div><button id="launch-offline" class="launch" disabled>Launch Offline Replay</button></section></div>
+<div id="guide-recordings"><footer><div class="path"><span>Recordings directory</span><strong id="recordings-path">Loading…</strong></div><div class="settings-actions"><button id="choose-recordings">Choose folder</button><button id="reset-recordings">Clear selection</button><button id="check">Check compatibility</button></div></footer><div id="status" role="status" aria-live="polite">Checking compatibility…</div><div id="results"></div></div><section id="managed" hidden><div class="managed-heading"><div><strong id="process-title">Dashboard</strong><p id="process-status"></p></div><button id="stop">Stop dashboard</button></div><p id="lan-urls" hidden></p><details><summary>Server diagnostics</summary><button id="copy-diagnostics">Copy diagnostics</button><span id="copy-status" role="status"></span><pre id="server-log"></pre></details></section></div></main>
+<div id="guide-shade" hidden></div>
+<section id="guide-card" role="region" aria-labelledby="guide-title" hidden><span id="guide-step"></span><div class="guide-copy"><span id="guide-icon" aria-hidden="true"></span><div><h2 id="guide-title" tabindex="-1"></h2><p id="guide-detail"></p><p id="guide-error" role="status" hidden></p></div></div><div class="guide-buttons"><button id="guide-skip" type="button">Skip tour</button><button id="guide-later" type="button" hidden>Set up later</button><button id="guide-finish" type="button" hidden>Finish setup</button></div></section>
+<script src="onboarding.js"></script><script src="renderer.js"></script></body></html>

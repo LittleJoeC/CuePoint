@@ -1,0 +1,1001 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>CuePoint — Recording Studio</title>
+
+    <style>
+        :root {
+            color-scheme: dark;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #090d15;
+            color: #eaf0fa;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient( ellipse at 50% -20%, #182a43 0%, transparent 65% ), #090d15;
+        }
+
+        .shell {
+            max-width: 1350px;
+            margin: auto;
+            padding: 42px 32px;
+        }
+
+        .eyebrow {
+            color: #83a5d5;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 24px;
+            margin-bottom: 34px;
+        }
+
+        h1 {
+            font-size: clamp(28px, 4vw, 44px);
+            font-weight: 650;
+            letter-spacing: -1.3px;
+            margin: 10px 0;
+        }
+
+        .subtitle {
+            color: #8b9bb2;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .source-box {
+            border: 1px solid #2a3a50;
+            border-radius: 12px;
+            background: #121c2b;
+            padding: 14px 20px;
+            min-width: 190px;
+        }
+
+        .source-label {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #8495ad;
+        }
+
+        .source-value {
+            display: block;
+            font-size: 19px;
+            font-weight: 650;
+            margin-top: 8px;
+        }
+
+        .source-status {
+            display: block;
+            color: #93a5bc;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        /* Four-deck layout */
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .deck {
+            --accent: #61bbff;
+            position: relative;
+            border: 1px solid #27354a;
+            border-top: 3px solid var(--accent);
+            border-radius: 14px;
+            background: #121b29;
+            padding: 25px 99px 25px 22px;
+            min-width: 0;
+        }
+
+            .deck[data-deck="B"] {
+                --accent: #e49bff;
+            }
+
+            .deck[data-deck="C"] {
+                --accent: #55dbc1;
+            }
+
+            .deck[data-deck="D"] {
+                --accent: #ffbb75;
+            }
+
+        .deck-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            gap: 10px;
+        }
+
+        .deck-identity {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .deck-letter {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            color: var(--accent);
+            background: #202c3c;
+            font-size: 23px;
+            font-weight: 750;
+            flex-shrink: 0;
+        }
+
+        .deck-name {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+        }
+
+        .status {
+            background: #253146;
+            border-radius: 30px;
+            padding: 7px 11px;
+            color: #b3c0d3;
+            font-size: 11px;
+            font-weight: 650;
+            text-transform: uppercase;
+        }
+
+            .status[data-status="fresh"] {
+                background: #173b35;
+                color: #80e1bb;
+            }
+
+            .status[data-status="stale"],
+            .status[data-status="unverified"] {
+                background: #453421;
+                color: #ffd08d;
+            }
+
+        .position-label {
+            font-size: 11px;
+            color: #8495ad;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+
+        .position {
+            font-variant-numeric: tabular-nums;
+            font-size: clamp(31px, 4vw, 49px);
+            font-weight: 680;
+            letter-spacing: -1px;
+            margin-top: 10px;
+            margin-bottom: 26px;
+            white-space: nowrap;
+        }
+
+        .metrics {
+            border-top: 1px solid #2a364a;
+            padding-top: 17px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .metric-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.1px;
+            color: #7f90a7;
+        }
+
+        .metric-value {
+            font-size: 17px;
+            font-weight: 620;
+            margin-top: 8px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .track {
+            border-top: 1px solid #2a364a;
+            padding-top: 16px;
+            margin-top: 21px;
+        }
+
+        .track-value {
+            color: #acbad0;
+            font-family: Consolas, monospace;
+            font-size: 12px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            margin-top: 9px;
+        }
+
+        /* Compact cue / loop pads */
+
+        .pad-section {
+            border-top: 1px solid #2a364a;
+            margin-top: 14px;
+            padding-top: 10px;
+        }
+
+        .pad-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            gap: 8px;
+        }
+
+        .pad-heading {
+            color: #8495ad;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.1px;
+        }
+
+        .pad-tabs {
+            display: flex;
+            gap: 4px;
+        }
+
+        .pad-tab {
+            background: #101827;
+            border: 1px solid #304054;
+            border-radius: 5px;
+            padding: 4px 10px;
+            color: #8191a8;
+            font: inherit;
+            font-size: 10px;
+            font-weight: 650;
+            cursor: pointer;
+        }
+
+            .pad-tab:hover {
+                border-color: #7895b7;
+            }
+
+            .pad-tab[aria-pressed="true"] {
+                background: #283950;
+                border-color: #7895b7;
+                color: #f1f6ff;
+            }
+
+        .pad-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 5px;
+        }
+
+        .pad-cell {
+            --pad-color: #6b7280;
+            position: relative;
+            height: 32px;
+            min-width: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 7px 3px;
+            background: #0a111b;
+            border: 1px solid #293548;
+            border-radius: 5px;
+            color: #8291a5;
+        }
+
+            .pad-cell::before {
+                content: "";
+                position: absolute;
+                left: 6px;
+                right: 6px;
+                top: 3px;
+                height: 3px;
+                background: var(--pad-color);
+                border-radius: 2px;
+            }
+
+            .pad-cell[data-saved="true"] {
+                color: #ebf1fa;
+            }
+
+            .pad-cell[data-overlap="true"] {
+                border-color: var(--pad-color);
+            }
+
+            .pad-cell[data-active="true"] {
+                border-color: var(--pad-color);
+                box-shadow: inset 0 0 12px var(--pad-color);
+            }
+
+            .pad-cell[data-trigger="true"] {
+                outline: 2px solid var(--pad-color);
+                outline-offset: -2px;
+            }
+
+        .pad-slot {
+            font-size: 9px;
+            opacity: 0.8;
+        }
+
+        .pad-label {
+            font-size: 10px;
+            font-weight: 650;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* Vertical channel faders */
+
+        .fader-rail {
+            position: absolute;
+            top: 18px;
+            right: 13px;
+            bottom: 18px;
+            width: 69px;
+            border-left: 1px solid #29374b;
+            padding: 5px 0 4px 13px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            user-select: none;
+        }
+
+        .fader-heading {
+            color: #8da2bd;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .fader-track {
+            position: relative;
+            flex: 1;
+            min-height: 135px;
+            width: 8px;
+            margin: 12px 0;
+            border: 1px solid #344359;
+            border-radius: 5px;
+            background: #080e17;
+            box-shadow: inset 0 0 5px #0008;
+        }
+
+        .fader-fill {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 0%;
+            border-radius: 4px;
+            background: var(--accent);
+            opacity: 0.35;
+            transition: height 80ms linear;
+        }
+
+        .fader-thumb {
+            position: absolute;
+            left: 50%;
+            bottom: 50%;
+            width: 39px;
+            height: 16px;
+            border: 1px solid #91a3bb;
+            border-radius: 5px;
+            background: linear-gradient( #c2cedc, #788ba4 50%, #44546b );
+            box-shadow: 0 2px 7px #0009;
+            transform: translate(-50%, 50%);
+            transition: bottom 80ms linear;
+        }
+
+            .fader-thumb::after {
+                content: "";
+                position: absolute;
+                left: 6px;
+                right: 6px;
+                top: 7px;
+                height: 2px;
+                background: #23364e;
+                border-radius: 2px;
+            }
+
+        .fader-value {
+            color: #ebf1fa;
+            font-size: 12px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .fader-rail[data-available="false"]
+        .fader-thumb {
+            opacity: 0.3;
+        }
+
+        .fader-rail[data-available="false"]
+        .fader-fill {
+            height: 0% !important;
+        }
+
+        /* Three-section dashboard footer */
+
+        footer {
+            margin-top: 12px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            min-height: 92px;
+            border: 1px solid #27354a;
+            border-radius: 12px;
+            background: #121b29;
+            color: #8495ad;
+            font-size: 12px;
+            line-height: 1.5;
+            overflow: hidden;
+        }
+
+        .footer-panel {
+            min-width: 0;
+            padding: 12px 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 6px;
+        }
+
+            .footer-panel + .footer-panel {
+                border-left: 1px solid #29374b;
+            }
+
+            .footer-panel:last-child {
+                text-align: right;
+            }
+
+        .footer-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.1px;
+            color: #8295af;
+        }
+
+        /* Horizontal crossfader */
+
+        .crossfader-panel {
+            text-align: center;
+        }
+
+        .crossfader-scale {
+            display: grid;
+            grid-template-columns: 12px minmax(0, 1fr) 12px;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .crossfader-track {
+            position: relative;
+            height: 7px;
+            background: #080e17;
+            border: 1px solid #344359;
+            border-radius: 5px;
+            box-shadow: inset 0 0 5px #0008;
+        }
+
+        .crossfader-thumb {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 15px;
+            height: 27px;
+            border: 1px solid #91a3bb;
+            border-radius: 4px;
+            background: linear-gradient( 90deg, #44546b, #c2cedc, #44546b );
+            transform: translate(-50%, -50%);
+            box-shadow: 0 2px 7px #0009;
+            transition: left 80ms linear, opacity 80ms linear;
+        }
+
+            .crossfader-thumb::after {
+                content: "";
+                position: absolute;
+                top: 5px;
+                bottom: 5px;
+                left: 6px;
+                width: 2px;
+                background: #23364e;
+                border-radius: 2px;
+            }
+
+            /* Unknown position: centered and dimmed */
+
+            .crossfader-thumb.is-unavailable {
+                left: 50%;
+                opacity: 0.45;
+            }
+
+        .crossfader-value {
+            color: #8da2bd;
+            font-size: 10px;
+            font-variant-numeric: tabular-nums;
+            text-align: center;
+        }
+
+        /* Responsive layout */
+
+        @media (max-width: 960px) {
+            .deck {
+                padding-left: 17px;
+                padding-right: 87px;
+            }
+
+            .fader-rail {
+                width: 59px;
+                right: 9px;
+                padding-left: 10px;
+            }
+
+            .position {
+                font-size: 33px;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .shell {
+                padding: 24px 15px;
+            }
+
+            header {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-panel + .footer-panel {
+                border-left: none;
+                border-top: 1px solid #29374b;
+            }
+
+            .footer-panel:last-child {
+                text-align: left;
+            }
+        }
+
+
+        /* Adaptive desktop layout: fit four decks and footer */
+
+        @media (min-width: 761px) {
+            .shell {
+                height: 100dvh;
+                display: grid;
+                grid-template-rows: auto minmax(0, 1fr) auto;
+                gap: clamp(8px, 1.2vh, 14px);
+                padding-top: clamp(12px, 2vh, 30px);
+                padding-bottom: clamp(12px, 2vh, 30px);
+            }
+
+            header {
+                margin-bottom: 0;
+            }
+
+            h1 {
+                font-size: clamp(27px, 3.7vh, 42px);
+                margin: 5px 0;
+            }
+
+            .source-box {
+                padding: 10px 15px;
+            }
+
+            .grid {
+                min-height: 0;
+                grid-template-rows: repeat(2, minmax(296px, 1fr));
+                gap: clamp(9px, 1.3vh, 18px);
+            }
+
+            .deck {
+                min-height: 0;
+                padding-top: 12px;
+                padding-bottom: 10px;
+            }
+
+            .deck-head {
+                margin-bottom: 8px;
+            }
+
+            .deck-letter {
+                width: 34px;
+                height: 34px;
+                font-size: 20px;
+            }
+
+            .position {
+                font-size: clamp(28px, 3.8vh, 43px);
+                margin-top: 3px;
+                margin-bottom: 8px;
+            }
+
+            .metrics {
+                padding-top: 7px;
+            }
+
+            .metric-value {
+                font-size: 14px;
+                margin-top: 4px;
+            }
+
+            .track {
+                margin-top: 7px;
+                padding-top: 7px;
+            }
+
+            .track-value {
+                margin-top: 5px;
+            }
+
+            .pad-section {
+                margin-top: 7px;
+                padding-top: 6px;
+            }
+
+            .pad-toolbar {
+                margin-bottom: 4px;
+            }
+
+            .pad-tab {
+                padding: 2px 7px;
+            }
+
+            .pad-cell {
+                height: 23px;
+            }
+
+            .fader-rail {
+                top: 12px;
+                bottom: 12px;
+            }
+
+            .fader-track {
+                min-height: 0;
+            }
+
+            footer {
+                margin-top: 0;
+                min-height: 72px;
+            }
+
+            .footer-panel {
+                padding: 8px 14px;
+                gap: 4px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+    <main class="shell">
+        <header>
+            <div>
+                <h1>Recording Studio</h1>
+            </div>
+
+            <div class="source-box">
+                <span class="source-label">
+                    Active source
+                </span>
+
+                <span class="source-value" id="source">
+                    Connecting
+                </span>
+
+                <span class="source-status"
+                      id="source-status">
+                    Waiting for data
+                </span>
+            </div>
+        </header>
+
+        <section class="grid" id="deck-grid">
+
+            <!-- Deck A -->
+
+            <article class="deck" data-deck="A">
+                <div class="deck-head">
+                    <div class="deck-identity">
+                        <div class="deck-letter">A</div>
+                        <div class="deck-name">DECK A</div>
+                    </div>
+
+                    <span class="status"
+                          data-field="status">
+                        Waiting
+                    </span>
+                </div>
+
+                <div class="position-label">
+                    Source position
+                </div>
+
+                <div class="position"
+                     data-field="position">
+                    --:--.---
+                </div>
+
+                <div class="metrics">
+                    <div>
+                        <div class="metric-label">Age</div>
+                        <div class="metric-value"
+                             data-field="age">—</div>
+                    </div>
+
+                    <div>
+                        <div class="metric-label">BPM</div>
+                        <div class="metric-value"
+                             data-field="bpm">—</div>
+                    </div>
+
+                    <div>
+                        <div class="metric-label">Beat</div>
+                        <div class="metric-value"
+                             data-field="beat">—</div>
+                    </div>
+                </div>
+
+                <div class="track">
+                    <div class="metric-label">
+                        Track identity
+                    </div>
+
+                    <div class="track-value"
+                         data-field="track">—</div>
+                </div>
+            </article>
+
+            <!-- Deck B -->
+
+            <article class="deck" data-deck="B">
+                <div class="deck-head">
+                    <div class="deck-identity">
+                        <div class="deck-letter">B</div>
+                        <div class="deck-name">DECK B</div>
+                    </div>
+
+                    <span class="status"
+                          data-field="status">
+                        Waiting
+                    </span>
+                </div>
+
+                <div class="position-label">
+                    Source position
+                </div>
+
+                <div class="position"
+                     data-field="position">
+                    --:--.---
+                </div>
+
+                <div class="metrics">
+                    <div>
+                        <div class="metric-label">Age</div>
+                        <div class="metric-value"
+                             data-field="age">—</div>
+                    </div>
+
+                    <div>
+                        <div class="metric-label">BPM</div>
+                        <div class="metric-value"
+                             data-field="bpm">—</div>
+                    </div>
+
+                    <div>
+                        <div class="metric-label">Beat</div>
+                        <div class="metric-value"
+                             data-field="beat">—</div>
+                    </div>
+                </div>
+
+                <div class="track">
+                    <div class="metric-label">
+                        Track identity
+                    </div>
+
+                    <div class="track-value"
+                         data-field="track">—</div>
+                </div>
+            </article>
+
+            <!-- Deck C -->
+
+            <article class="deck" data-deck="C">
+                <div class="deck-head">
+                    <div class="deck-identity">
+                        <div class="deck-letter">C</div>
+                        <div class="deck-name">DECK C</div>
+                    </div>
+
+                    <span class="status"
+                          data-field="status">
+                        Waiting
+                    </span>
+                </div>
+
+                <div class="position-label">
+                    Source position
+                </div>
+
+                <div class="position"
+                     data-field="position">
+                    --:--.---
+                </div>
+
+                <div class="metrics">
+                    <div>
+                        <div class="metric-label">Age</div>
+                        <div class="metric-value"
+                             data-field="age">—</div>
+                    </div>
+
+                    <div>
+                        <div class="metric-label">BPM</div>
+                        <div class="metric-value"
+                             data-field="bpm">—</div>
+                    </div>
+
+                    <div>
+                        <div class="metric-label">Beat</div>
+                        <div class="metric-value"
+                             data-field="beat">—</div>
+                    </div>
+                </div>
+
+                <div class="track">
+                    <div class="metric-label">
+                        Track identity
+                    </div>
+
+                    <div class="track-value"
+                         data-field="track">—</div>
+                </div>
+            </article>
+
+            <!-- Deck D -->
+
+            <article class="deck" data-deck="D">
+                <div class="deck-head">
+                    <div class="deck-identity">
+                        <div class="deck-letter">D</div>
+                        <div class="deck-name">DECK D</div>
+                    </div>
+
+                    <span class="status"
+                          data-field="status">
+                        Waiting
+                    </span>
+                </div>
+
+                <div class="position-label">
+                    Source position
+                </div>
+
+                <div class="position"
+                     data-field="position">
+                    --:--.---
+                </div>
+
+                <div class="metrics">
+                    <div>
+                        <div class="metric-label">Age</div>
+                        <div class="metric-value"
+                             data-field="age">—</div>
+                    </div>
+
+                    <div>
+                        <div class="metric-label">BPM</div>
+                        <div class="metric-value"
+                             data-field="bpm">—</div>
+                    </div>
+
+                    <div>
+                        <div class="metric-label">Beat</div>
+                        <div class="metric-value"
+                             data-field="beat">—</div>
+                    </div>
+                </div>
+
+                <div class="track">
+                    <div class="metric-label">
+                        Track identity
+                    </div>
+
+                    <div class="track-value"
+                         data-field="track">—</div>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- Three-section footer -->
+
+        <footer>
+
+            <!-- Left: Connection status -->
+
+            <section class="footer-panel">
+                <span class="footer-label">
+                    CONNECTION
+                </span>
+
+                <span id="connection">
+                    Connecting to local dashboard server...
+                </span>
+            </section>
+
+            <!-- Center: Crossfader -->
+
+            <section class="footer-panel crossfader-panel">
+                <span class="footer-label">
+                    CROSSFADER
+                </span>
+
+                <div class="crossfader-scale">
+                    <span>A</span>
+
+                    <div class="crossfader-track"
+                         aria-label="Crossfader position unavailable">
+
+                        <div class="crossfader-thumb is-unavailable">
+                        </div>
+                    </div>
+
+                    <span>B</span>
+                </div>
+
+                <span class="crossfader-value">
+                    Position unavailable
+                </span>
+            </section>
+
+            <!-- Right: Dashboard information -->
+
+            <section class="footer-panel">
+                <span class="footer-label">
+                    CUEPOINT
+                </span>
+
+                <span>
+                    10 Hz data refresh
+                </span>
+            </section>
+
+        </footer>
+    </main>
+
+    <script src="/s3-dashboard.js" defer></script>
+</body>
+</html>

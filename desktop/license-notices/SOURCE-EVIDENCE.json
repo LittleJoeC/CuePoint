@@ -1,0 +1,75 @@
+{
+  "purpose": "Version-specific upstream provenance and accompanying source assets for CuePoint 1.0.0 decoder-free distribution",
+  "releaseAssets": [
+    "Electron-45.5.0.tar.gz",
+    "Chromium-FFmpeg.tar",
+    "Chromium-156.0.8078.109-DEPS.txt",
+    "Chromium-f8ec2e9b4054b80e455132faba2ce1a3548be61b.tar.gz"
+  ],
+  "sources": [
+    {
+      "id": "Electron-45.5.0",
+      "revision": "432a0b266147fa71bca3bbc1300746c9ace2340b",
+      "file": "Electron-45.5.0.tar.gz",
+      "url": "https://codeload.github.com/electron/electron/tar.gz/432a0b266147fa71bca3bbc1300746c9ace2340b",
+      "bytes": 20960488,
+      "sha256": "ba4375485a2c259836807f4347420892afd4952ad45698269c2c733dc1d10a53"
+    },
+    {
+      "id": "Chromium-FFmpeg",
+      "revision": "9db86ce5b5b454dfc96c435f9f0723012980c37f",
+      "file": "Chromium-FFmpeg.tar",
+      "url": "https://chromium.googlesource.com/chromium/third_party/ffmpeg.git",
+      "bytes": 109158400,
+      "sha256": "43cbf535875081823f239a1847fb8a83118544c8c89abce123750ffa4b043672"
+    },
+    {
+      "id": "Chromium-156.0.8078.109-DEPS",
+      "revision": "f8ec2e9b4054b80e455132faba2ce1a3548be61b",
+      "file": "Chromium-156.0.8078.109-DEPS.txt",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/f8ec2e9b4054b80e455132faba2ce1a3548be61b/DEPS",
+      "bytes": 192396,
+      "sha256": "98ba521ad9897fd9c6e48af14fe7e32c80f4285fac6382c9333514f9e9d78606"
+    },
+    {
+      "id": "Chromium-156.0.8078.109",
+      "revision": "f8ec2e9b4054b80e455132faba2ce1a3548be61b",
+      "file": "Chromium-f8ec2e9b4054b80e455132faba2ce1a3548be61b.tar.gz",
+      "url": "https://chromium.googlesource.com/chromium/src.git",
+      "bytes": 1463609008,
+      "sha256": "fef97503b5c07ae68a9e5736afe2df08633f1ef0da57dcf397e59a99faa789ed"
+    },
+    {
+      "id": "Node-26.13.1-LICENSE",
+      "revision": "e9c277643b0249c50f6e6de5413be8a88ea11b6a",
+      "file": "Node-26.13.1-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/nodejs/node/e9c277643b0249c50f6e6de5413be8a88ea11b6a/LICENSE",
+      "bytes": 156386,
+      "sha256": "8e603aa87c70d36e497004f0dec63111511cb61b7d65ace12e10ea791599286c"
+    },
+    {
+      "id": "Node-24.22.3-LICENSE",
+      "revision": "e63cab040c09d43ceef8cb35508c40044614e906",
+      "file": "Node-24.22.3-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/nodejs/node/e63cab040c09d43ceef8cb35508c40044614e906/LICENSE",
+      "bytes": 157609,
+      "sha256": "5888dbb9a1d2b18f2c3e6c5f6af1b39de658372b402a0577b002777f14c62ace"
+    },
+    {
+      "id": "SQLite-binding-12.11.1",
+      "revision": "484265a83fdbe20cb80d36e32e82b8d554668fca",
+      "file": "SQLite-binding-12.11.1.tar.gz",
+      "url": "https://codeload.github.com/m4heshd/better-sqlite3-multiple-ciphers/tar.gz/484265a83fdbe20cb80d36e32e82b8d554668fca",
+      "bytes": 3368418,
+      "sha256": "d864f5bc6e5e6700e2e848f255076b60b6b4568648fe03efca2829e04e791de2"
+    },
+    {
+      "id": "SQLite3MultipleCiphers-2.3.5",
+      "revision": "e74443388638a1557e2c506a631df7cf01251980",
+      "file": "SQLite3MultipleCiphers-2.3.5.tar.gz",
+      "url": "https://codeload.github.com/utelle/SQLite3MultipleCiphers/tar.gz/e74443388638a1557e2c506a631df7cf01251980",
+      "bytes": 12566847,
+      "sha256": "c032239a2268c8a7cf2f65dba5badd22c6f9909e96125af9612ad77aece4f0fc"
+    }
+  ]
+}

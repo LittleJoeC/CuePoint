@@ -1,0 +1,103 @@
+{
+  "name": "stagelinq",
+  "version": "3.5.8",
+  "description": "TypeScript library to connect to Denon StageLinq devices",
+  "homepage": "https://github.com/chrisle/StageLinq",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chrisle/StageLinq.git"
+  },
+  "keywords": [
+    "denon",
+    "stagelinq",
+    "dj",
+    "prime",
+    "engine",
+    "sc6000",
+    "sc5000",
+    "prime4"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "start": "node dist/cli/index.js",
+    "build": "tsc --build tsconfig.json",
+    "build:verify": "npm run build && echo BUILD PASSED || echo BUILD FAILED & pause",
+    "clean": "rm -rf dist",
+    "s1:probe": "npm run build && node dist/research/s1/s1-sync-probe.js",
+    "s2:pipeline-test": "node dist/research/s2/s2-clock-pipeline.js --synthetic-only",
+    "s3:source-test": "node dist/research/s3/s3-source-controller.js & pause",
+    "s3:synthetic-test": "node dist/research/s3/s3-synthetic-adapter.js & pause",
+    "s3:live-test": "node dist/research/s3/s3-live-adapter.js & pause",
+    "s3:normalizer-test": "node dist/research/s3/s3-live-clock-normalizer.js --synthetic-only",
+    "s3:freshness-test": "node dist/research/s3/s3-live-freshness-monitor.js & pause",
+    "s3:manager-test": "node dist/research/s3/s3-source-manager.js & pause",
+    "s3:live-switch-test": "node dist/research/s3/s3-live-switching-integration-test.js & pause",
+    "s3:dashboard-test": "node dist/research/s3/s3-dashboard-state.js & pause",
+    "s3:dashboard": "node dist/research/s3/s3-dashboard-server.js & pause",
+    "s3:dashboard-demo": "node dist/research/s3/s3-dashboard-server.js --mixer-demo & pause",
+    "s3:dashboard-pad-demo": "node dist/research/s3/s3-dashboard-server.js --pad-demo & pause",
+    "s3:cached-snapshot": "npm run build && node dist/research/s3/s3-cached-track-snapshot.js & pause",
+    "s3:cached-resolver": "npm run build && node dist/research/s3/s3-cached-track-resolver.js & pause",
+    "s3:cached-source-bridge": "npm run build && node dist/research/s3/s3-cached-track-source-bridge.js & pause",
+    "s3:cached-live-event-relay": "npm run build && node dist/research/s3/s3-cached-track-live-event-relay.js & pause",
+    "s3:cached-trust-gate": "npm run build && node dist/research/s3/s3-cached-timeline-trust-gate.js & pause",
+    "s3:dashboard-live": "npm run build && node dist/research/s3/s3-dashboard-live-server.js & pause",
+    "s3:dashboard-live-artwork": "npm run build && node dist/research/s3/s3-dashboard-live-artwork-server.js & pause",
+    "s3:mixer-recording-audit": "npm run build && node dist/research/s3/s3-mixer-recording-provenance-audit.js & pause",
+    "s3:live-mixer-test": "npm run build && node dist/research/s3/s3-live-mixer-state.js & pause",
+    "s3:mixer-scaling-audit": "npm run build && node dist/research/s3/s3-mixer-scaling-evidence-audit.js & pause",
+    "s3:recording-test": "npm run build && node dist/research/s3/s3-live-event-recorder.js & pause"
+  },
+  "archivedScripts": {
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "watch": "tsc --build tsconfig.json -w",
+    "s2:simulate": "node dist/research/s2/s2-synthetic-simulator.js & pause",
+    "s2:clock-test": "node dist/research/s2/s2-predictive-clock.js & pause",
+    "s2:clock-integration": "node dist/research/s2/s2-clock-integration-test.js & pause",
+    "s2:adapter-test": "node dist/research/s2/s2-recorded-observation-adapter.js --synthetic-only",
+    "s3:pad-test": "node dist/research/s3/s3-pad-state.js & pause",
+    "s3:auto-pad-test": "node dist/research/s3/s3-auto-pad-bank.js & pause",
+    "s3:mixer-demo-test": "node dist/research/s3/s3-synthetic-mixer-sequence.js & pause",
+    "s3:synthetic-pad-catalog-test": "node dist/research/s3/s3-synthetic-pad-catalog.js & pause",
+    "s3:dashboard-pad-test": "node dist/research/s3/s3-dashboard-pad-decorator.js & pause",
+    "s3:synthetic-pad-events-test": "node dist/research/s3/s3-synthetic-pad-events.js & pause",
+    "s3:synthetic-pad-runtime-test": "node dist/research/s3/s3-synthetic-pad-runtime.js & pause"
+  },
+  "author": "Chris Le (TRIODE)",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "/dist"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "better-sqlite3-multiple-ciphers": "^12.9.0",
+    "console-stamp": "^3.0.3",
+    "file-type": "22.3.0",
+    "metadata-connect": "^1.2.0",
+    "minimist": "^1.2.5",
+    "promise-socket": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/assert": "^1.5.5",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/minimist": "^1.2.2",
+    "@types/node": "^22.15.29",
+    "@vitest/coverage-v8": "4.1.12",
+    "prettier": "^3.5.3",
+    "typescript": "^5.9.3",
+    "vitest": "4.1.12"
+  },
+  "overrides": {
+    "rollup": ">=4.59.0",
+    "vite": "7.3.7"
+  },
+  "allowScripts": {
+    "better-sqlite3-multiple-ciphers": true
+  },
+  "private": true
+}

@@ -1,0 +1,15 @@
+{
+  "name": "stagelinq-research-studio-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CuePoint — StageLinQ recording and replay",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test preflight.test.cjs dashboard-process.test.cjs settings.test.cjs onboarding.test.cjs profile-mode.test.cjs package-release.test.cjs package-license-notices.test.cjs package-windows.test.cjs package-core-js.test.cjs package-footprint.test.cjs package-dependency-cleanup.test.cjs package-decoder.test.cjs flac-support/acquire.test.cjs library-setup-process.test.cjs library-setup-controller.test.cjs library-setup-launch.test.cjs library-setup-page.test.cjs library-config-handoff.test.cjs",
+    "test:maintenance": "node --test --test-concurrency=1 library-setup-restore-e2e.test.cjs library-setup-download-update-e2e.test.cjs library-setup-failure-recovery-e2e.test.cjs library-setup-filesystem-e2e.test.cjs",
+    "package:windows": "node package-windows.cjs",
+    "package:release": "node package-release.cjs"
+  },
+  "devDependencies": { "electron": "45.5.0" }
+}

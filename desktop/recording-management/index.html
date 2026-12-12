@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src http://127.0.0.1:3768; base-uri 'none'; form-action 'none'">
+<title>Recording Management</title>
+<link rel="stylesheet" href="style.css">
+<script src="reconstruction-timeline.js" defer></script>
+<script src="page.js" defer></script>
+</head>
+<body>
+<main>
+<header><button id="back" type="button" disabled>← Back to replay</button></header>
+<h1>Recording Management</h1>
+<p class="muted">Recording inspection and management · replay is unloaded before management work · changes require explicit confirmation.</p>
+<section class="panel operation-progress" id="operation-progress" aria-labelledby="progress-title" hidden>
+<div class="actions"><h2 id="progress-title">Management operation</h2><span id="progress-elapsed" class="muted">00:00:00</span></div>
+<div class="actions"><span id="progress-phase" role="status" aria-live="polite">Preparing…</span><span id="progress-count" class="muted"></span></div>
+<progress id="progress-bar" max="100" aria-label="Current management stage progress"></progress>
+<p class="muted small">Progress is for the current stage, not the entire operation. Completion is confirmed only by the verified result.</p>
+</section>
+<section class="panel" aria-label="Selected recording">
+<div class="eyebrow">Selected recording</div><h2 id="selected">Reading replay selection…</h2>
+<p id="selection-detail" class="muted"></p>
+<div class="row"><span class="muted">Recording folder</span><div class="actions"><strong id="folder">Not inspected</strong><button id="rename" type="button" disabled>Rename</button></div></div>
+<div class="row"><span class="muted">Recording identity</span><div class="actions"><strong id="identity">Not inspected</strong><button id="establish-identity" type="button" disabled>Establish identity</button></div></div>
+</section>
+<section class="panel" aria-labelledby="timeline-heading">
+<h2 id="timeline-heading">Recording timeline</h2><p id="alignment" class="muted">Inspect the recording to see validated extents.</p>
+<div id="timeline" hidden>
+<div class="row"><span class="eyebrow">Audio extent</span><span id="audio-duration" class="muted"></span></div>
+<div class="track"><span id="audio-bar" class="bar audio" hidden></span></div>
+<div class="row"><span class="eyebrow">Telemetry coverage</span><span id="telemetry-duration" class="muted"></span></div>
+<div class="track"><span id="telemetry-bar" class="bar telemetry" hidden></span></div>
+<div class="row muted" id="axis" hidden><span id="axis-start"></span><span id="axis-end"></span></div>
+<div class="stats"><div><span class="eyebrow">Telemetry coverage of audio</span><strong id="coverage">—</strong></div><div><span class="eyebrow">Audio without telemetry</span><strong id="gap">—</strong></div></div>
+</div>
+<p class="muted small">Extent preview only. Waveform samples will be added in the waveform integration; no synthetic waveform is shown.</p>
+</section>
+<nav role="tablist" aria-label="Recording management sections">
+<button id="tab-overview" type="button" role="tab" aria-controls="overview" aria-selected="true">Overview</button>
+<button id="tab-repair" type="button" role="tab" aria-controls="repair" aria-selected="false" tabindex="-1">Repair</button>
+<button id="tab-reconstruction" type="button" role="tab" aria-controls="reconstruction" aria-selected="false" tabindex="-1">Reconstruction</button>
+<button id="tab-archive" type="button" role="tab" aria-controls="archive" aria-selected="false" tabindex="-1">Archive</button>
+<button id="tab-track-recovery" type="button" role="tab" aria-controls="track-recovery" aria-selected="false" tabindex="-1">Track Recovery</button>
+<button id="tab-history" type="button" role="tab" aria-controls="history" aria-selected="false" tabindex="-1">History</button>
+</nav>
+<section class="panel" id="overview" role="tabpanel" aria-labelledby="tab-overview">
+<h2>Recording health</h2>
+<p class="muted small">Green: validated / healthy · Red: attention required · Gray: not inspected / informational</p>
+<div class="row"><span>Recording root</span><strong id="root-state">Inspecting…</strong></div>
+<p id="root-detail" class="muted"></p>
+<div id="root-recovery" hidden><h3>Interrupted operation recovery</h3><p id="recovery-detail" class="muted"></p><div class="actions"><button id="recover" type="button" disabled>Review and recover interrupted operation</button><button id="recover-discard-stage" type="button" hidden disabled>Discard unpublished staging and settle</button></div></div>
+<dl id="health"></dl>
+<div class="actions"><label id="audio-select-row" hidden>Audio file <select id="audio-select"></select></label><button id="inspect" type="button" disabled>Inspect recording</button></div>
+</section>
+<section class="panel" id="repair" role="tabpanel" aria-labelledby="tab-repair" hidden><h2>Repair</h2><p id="repair-detail" class="muted">Inspect a recording to review its findings. Inspect before choosing an operation.</p>
+<h3>Audio calibration</h3>
+<div class="row"><span>Inspected audio</span><strong id="calibration-audio">Not inspected</strong></div>
+<p id="calibration-detail" class="muted">Inspect a recording to review calibration options.</p>
+<div class="actions"><button id="open-calibration" type="button" disabled>Continue to replay calibration</button></div>
+<h3>Artwork recovery</h3><p class="muted">Review available local-library artwork for missing captured images. Existing captured and recovered artwork is preserved.</p>
+<div class="actions"><button id="preview-artwork" type="button" disabled>Preview artwork recovery</button><button id="publish-artwork" type="button" disabled>Publish reviewed artwork</button></div>
+<div id="artwork-preview" hidden><p id="artwork-summary"></p><div id="artwork-candidates" class="candidate-list"></div></div>
+</section>
+<section class="panel" id="reconstruction" role="tabpanel" aria-labelledby="tab-reconstruction" hidden>
+<h2>Reconstruction</h2>
+<p class="muted">Select the telemetry recordings and the shared continuous audio. Original recordings are not modified.</p>
+<div class="reconstruction-split">
+  <aside class="reconstruction-pane">
+    <div class="actions"><h3>Source recordings</h3><button id="r9c-refresh" type="button" disabled>Refresh</button></div>
+    <label class="small muted" for="r9c-filter">Find recording</label><input id="r9c-filter" type="search" placeholder="Folder or recording name" disabled>
+    <p id="r9c-count" class="muted small">0 selected</p>
+    <div id="r9c-list" class="reconstruction-list" aria-label="Telemetry source recordings"></div>
+  </aside>
+  <div class="reconstruction-pane">
+    <h3>Continuous audio</h3>
+    <label for="r9c-owner">Audio source recording</label><select id="r9c-owner" disabled><option value="">Choose a recording</option></select>
+    <label for="r9c-audio">Audio file</label><select id="r9c-audio" disabled><option value="">Choose a WAV or FLAC file</option></select>
+    <p id="r9c-audio-detail" class="muted small">Audio candidates are not yet validated.</p>
+    <div class="reconstruction-divider"></div>
+    <h3>Selected telemetry segments</h3><div id="r9c-selected" class="reconstruction-list selected-sources"></div>
+    <div class="reconstruction-divider"></div>
+    <div class="actions"><h3>Alignment timeline</h3><button id="r9c-prepare" type="button" disabled>Prepare alignment</button></div>
+    <div id="r9c-editor" hidden>
+      <p class="muted small" data-role="audio-info"></p>
+      <div class="r9c-anchor-row"><label for="r9c-anchor">Calibration anchor</label><select id="r9c-anchor" data-role="anchor"></select><button type="button" data-role="auto">Automatic alignment</button></div>
+      <p class="muted small">Recording-start UTC is recorded to millisecond precision. Automatic positions are proposals, not verified audio synchronization.</p>
+      <div class="actions r9c-timeline-tools"><button type="button" data-role="play" disabled>Play</button><span data-role="playhead">00:00:00</span><div class="actions"><button type="button" data-role="zoom-out">−</button><button type="button" data-role="zoom-in">+</button><button type="button" data-role="fit">Fit</button><button type="button" data-role="undo">Undo</button><button type="button" data-role="redo">Redo</button><button type="button" data-role="restore">Restore automatic</button></div></div>
+      <audio data-role="audition" preload="metadata" hidden></audio>
+      <p class="muted small" data-role="audition-status" role="status" aria-live="polite"></p>
+      <div class="r9c-timeline-wrap"><canvas data-role="canvas" aria-label="Measured audio waveform and nonoverlapping telemetry timeline"></canvas><div data-role="tooltip" class="r9c-tooltip" hidden></div></div>
+      <p class="muted small">Wheel: zoom · Middle drag: pan · Click/drag ruler: seek · Double-click segment: focus · Drag clip: move · Drop near clip edge: insert. Space: play/pause. Audio plays against the fixed shared waveform.</p>
+      <p class="muted small">Green: automatically positioned anchor · Blue: automatic proposal · Amber: manual placement · Dark red: missing telemetry</p>
+      <p data-role="coverage" class="r9c-coverage"></p>
+      <p data-role="message" class="muted" role="status" aria-live="polite"></p>
+      <p class="muted small">Precise timeline start (seconds, signed). A negative value means telemetry started before the audio. Overlap is refused.</p>
+      <div data-role="segments" class="r9c-segment-list"></div>
+      <details data-role="calibration-section" class="r9c-calibration-section">
+        <summary data-role="calibration-summary">Segment calibration</summary>
+        <p class="muted small">Individual offsets must refer to the exact shared audio. Automatic proposals remain independent of saved calibration status.</p>
+        <div data-role="calibration-list" class="r9c-calibration-list"></div>
+        <button type="button" data-role="apply-calibrations" disabled>Apply Saved Calibrations</button>
+        <p data-role="calibration-message" class="muted small" role="status" aria-live="polite"></p>
+      </details>
+    </div>
+    <div id="r9c-publication" class="r9c-publication" hidden>
+      <div class="reconstruction-divider"></div><h3>Publish reconstruction</h3>
+      <label for="r9c-destination">Destination recording name</label><input id="r9c-destination" maxlength="255" autocomplete="off" placeholder="Reconstructed DJ Set" disabled>
+      <label class="archive-choice"><input id="r9c-archive-originals" type="checkbox" checked disabled> Archive original source recordings</label>
+      <p class="muted small">All selected segments must be positioned. Publishing copies the shared audio and telemetry into an independent recording. Archiving moves eligible selected original folders intact only after verified publication.</p>
+      <button id="r9c-publish" type="button" disabled>Publish Reconstruction</button>
+    </div>
+    <p id="r9c-summary" class="muted small"></p>
+  </div>
+</div>
+<p id="r9c-status" role="status" aria-live="polite" class="muted">Open an idle recording root to select sources.</p>
+</section>
+<section class="panel" id="archive" role="tabpanel" aria-labelledby="tab-archive" hidden><h2>Archived recordings</h2><p class="muted">Restore an original recording to the active root without changing its contents or name.</p><button id="archive-refresh" type="button" disabled>Refresh archive</button><p id="archive-status" role="status" aria-live="polite" class="muted"></p><div id="archive-list" class="candidate-list"></div></section>
+<section class="panel" id="track-recovery" role="tabpanel" aria-labelledby="tab-track-recovery" hidden>
+<h2>Track Recovery</h2><p class="muted">Recover missing or incomplete track identities using original telemetry evidence. This does not establish audible, beat, cue or sample timing.</p>
+<div class="actions"><label>Recording / segment <select id="track-recovery-target"></select></label><button id="track-recovery-scan" type="button" disabled>Review evidence</button></div>
+<p id="track-recovery-status" class="muted" role="status" aria-live="polite">Load a recording to review its track evidence.</p>
+<div class="actions"><button id="track-recovery-select-all" type="button" disabled>Select all qualified</button><button id="track-recovery-apply" type="button" disabled>Apply selected</button><button id="track-recovery-restore" type="button" disabled>Restore uncorrected replay</button></div>
+<div id="track-recovery-findings" class="candidate-list"></div><h3>Verified Track Recovery history</h3><div id="track-recovery-history" class="candidate-list"></div>
+<p class="muted small">Returning to replay reloads the accepted recovery revision at the previous playback position, paused. Original telemetry and audio are preserved.</p>
+</section>
+<section class="panel" id="history" role="tabpanel" aria-labelledby="tab-history" hidden><h2>History</h2><p class="muted">Read-only verification of portable operation archives inside this recording. Calibration backups remain separate from these journals.</p><p id="history-detail" class="muted">Inspect a recording to view repair history.</p><div id="history-entries" class="candidate-list" hidden></div><h3>Track Recovery history</h3><p class="muted">Review the current recording or segment in Track Recovery to verify its companion history.</p><button id="history-track-recovery" type="button">Open Track Recovery</button><div id="history-track-recovery-entries" class="candidate-list"></div></section>
+<p id="status" role="status" aria-live="polite">Inspecting the recording root and releasing replay resources…</p>
+<dialog id="rename-dialog" aria-labelledby="rename-title"><h2 id="rename-title">Rename recording folder</h2><p class="muted" id="rename-guidance">Only the outer folder will be renamed.</p><label>New folder name <input id="folder-name" maxlength="255" autocomplete="off"></label><div class="actions"><button id="rename-cancel" type="button">Cancel</button><button id="rename-submit" type="button">Continue</button></div></dialog>
+</main>
+</body>
+</html>
